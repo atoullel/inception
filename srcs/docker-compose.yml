@@ -1,9 +1,10 @@
 version: "3.8"
 
 services:
+
   mariadb:
     build: ./requirements/mariadb
-    container_name: mariadb_test
+    container_name: mariadb
     restart: unless-stopped
     env_file: .env
     secrets:
@@ -14,10 +15,35 @@ services:
       - db_data:/var/lib/mysql
     networks:
       - inception_net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -u root -p$$(cat /run/secrets/db_root_password)"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+
+
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    restart: unless-stopped
+    env_file: .env
+    secrets:
+      - db_user
+      - db_password
+      - wp_admin_password
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - wp_data:/var/www/html
+    networks:
+      - inception_net
+
 
 networks:
   inception_net:
     driver: bridge
+
 
 volumes:
   db_data:
@@ -27,6 +53,13 @@ volumes:
       device: /home/alexis/data/db_data
       o: bind
 
+  wp_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /home/alexis/data/wp_data
+      o: bind
+
 secrets:
   db_root_password:
     file: ../secrets/db_root_password.txt
@@ -34,4 +67,5 @@ secrets:
     file: ../secrets/db_user.txt
   db_password:
     file: ../secrets/db_password.txt
-
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
