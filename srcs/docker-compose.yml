@@ -31,11 +31,32 @@ services:
       - db_user
       - db_password
       - wp_admin_password
+      - wp_user_password
     depends_on:
       mariadb:
         condition: service_healthy
     volumes:
       - wp_data:/var/www/html
+    networks:
+      - inception_net
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9000' 2>/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - wp_data:/var/www/html
+    depends_on:
+      wordpress:
+        condition: service_healthy
     networks:
       - inception_net
 
@@ -69,3 +90,5 @@ secrets:
     file: ../secrets/db_password.txt
   wp_admin_password:
     file: ../secrets/wp_admin_password.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
