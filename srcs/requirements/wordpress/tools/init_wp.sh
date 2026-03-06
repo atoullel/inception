@@ -3,7 +3,7 @@
 set -e
 
 DB_NAME="$MYSQL_DATABASE"
-DB_USER=$(cat $MYSQL_USER_FILE)
+DB_USER="$MYSQL_USER"
 DB_PASS=$(cat $MYSQL_PASSWORD_FILE)
 
 if [ ! -f /var/www/html/wp-load.php ]; then

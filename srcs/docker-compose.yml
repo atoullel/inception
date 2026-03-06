@@ -9,7 +9,6 @@ services:
     env_file: .env
     secrets:
       - db_root_password
-      - db_user
       - db_password
     volumes:
       - db_data:/var/lib/mysql
@@ -28,7 +27,6 @@ services:
     restart: unless-stopped
     env_file: .env
     secrets:
-      - db_user
       - db_password
       - wp_admin_password
       - wp_user_password
@@ -50,6 +48,7 @@ services:
     build: ./requirements/nginx
     container_name: nginx
     restart: unless-stopped
+    env_file: .env
     ports:
       - "443:443"
     volumes:
@@ -84,8 +83,6 @@ volumes:
 secrets:
   db_root_password:
     file: ../secrets/db_root_password.txt
-  db_user:
-    file: ../secrets/db_user.txt
   db_password:
     file: ../secrets/db_password.txt
   wp_admin_password:

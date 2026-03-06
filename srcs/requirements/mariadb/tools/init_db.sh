@@ -1,10 +1,11 @@
 #!/bin/bash
 
 ROOT_PASS=$(cat "$MYSQL_ROOT_PASSWORD_FILE")
-DB_USER=$(cat "$MYSQL_USER_FILE")
+DB_USER="$MYSQL_USER"
 DB_PASS=$(cat "$MYSQL_PASSWORD_FILE")
 DB_NAME="$MYSQL_DATABASE"
 
+#if [ ! -d "/var/lib/mysql/mysql" ]; then
 if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
   mariadb-install-db 
   mariadbd --user=mysql --bootstrap <<-EOF
