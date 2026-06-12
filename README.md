@@ -148,7 +148,7 @@ Once running, visit: **https://altoulle.42.fr**
 
 GitHub Copilot (Claude Sonnet) was used during this project for the following tasks:
 
-- **Debugging** — diagnosing issues with container restart behavior, TLS configuration, and MariaDB initialization errors (e.g., `mysql.user table already exists`).
-- **Configuration review** — reviewing `docker-compose.yml`, `nginx.conf`, and shell init scripts for correctness and security issues (e.g., missing `env_file` causing empty `CN` in SSL certificate, missing `ssl_protocols` directive).
+- **Debugging** — diagnosing issues with container restart behavior, TLS configuration, and MariaDB initialization errors.
+- **Configuration review** — reviewing `docker-compose.yml`, `nginx.conf`, and shell init scripts for correctness and security issues.
 
 AI was used as a reference and debugging aid, not to generate the core implementation from scratch.
